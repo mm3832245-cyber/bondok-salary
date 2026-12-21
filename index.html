@@ -132,7 +132,7 @@ el('reset').onclick=e=>{
 if(!armed){armed=true;e.target.textContent='اضغط تاني للتأكيد';return}
 S.m[M]={d:{},x:{}};armed=false;e.target.textContent='امسح ساعات وخصومات الشهر ده';load();save()};
 load();
-const API='https://script.google.com/macros/s/AKfycbyhGsO9fY_kGEie-mNBq1GAFHlaSQB8xYfTiUrMFxEQh3AH-SzJ_jMO5_ktDDacgDmzYA/exec',SK='salary-session';
+const API='https://script.google.com/macros/s/AKfycbzuOEXanP4ytFaBteF-ZOuVU6hW1CMyY6BZK4TM1Ob62EHM3dJ13u9ysNNXekWIm1B5eg/exec',SK='salary-session';
 let sess=null;try{sess=JSON.parse(localStorage.getItem(SK))}catch(e){}
 const api=body=>fetch(API,{method:'POST',body:JSON.stringify(body)}).then(r=>r.json()).then(j=>{if(!j.ok)throw new Error(j.error);return j});
 function push(){api({action:'save',token:sess.token,data:JSON.stringify(S)}).then(()=>el('sync').textContent='محفوظ على حسابك').catch(e=>el('sync').textContent='الحفظ فشل: '+e.message)}
